@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部屋へ移動中…</title>
+<script>
+(function () {
+  var m = /[?&]room=([0-9a-fA-F-]{36})/.exec(location.search);
+  var uuid = m && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(m[1])
+    ? m[1] : null;
+  function go() {
+    if (!uuid) return;
+    location.replace('hatch://thread/' + uuid);
+  }
+  if (uuid) {
+    var a = document.getElementById('manual');
+    if (a) a.href = 'hatch://thread/' + uuid;
+    setTimeout(go, 600);
+  } else {
+    var msg = document.getElementById('msg');
+    if (msg) msg.textContent = '部屋の指定が正しくありません。アーカイブ一覧から開き直してください。';
+  }
+})();
+</script>
+</head>
+<body>
+<p id="msg">部屋へ移動しています…</p>
+<p><a id="manual" href="#">移動しない場合はここをタップ</a></p>
+</body>
+</html>
